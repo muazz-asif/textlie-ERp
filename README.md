@@ -1,12 +1,45 @@
 # Textile ERP
 
-A web-based ERP project for Pakistani textile manufacturers. It brings common business workflows for finance, inventory, procurement, sales, production, quality, and reporting into one application. The project uses PKR and `Asia/Karachi` as defaults, while keeping tax and statutory rules configurable rather than assuming legal or accounting requirements.
+A modern, web-based enterprise resource planning system built for Pakistani textile manufacturers and trading businesses. It brings finance, inventory, procurement, sales, production, quality, reporting, and company administration into one workspace.
 
-## Why This README Matters
+The project defaults to PKR and the `Asia/Karachi` timezone. It is designed around configurable business rules instead of hard-coded tax rates or accounting assumptions.
 
-This README is the starting point for people learning, running, reviewing, or contributing to the project. It explains how to get the application running, where to find its main parts, and which setup is only for local demonstration. That shared context helps prevent avoidable setup mistakes and makes it easier to review changes consistently.
+## Why This Project Matters
 
-## Learn the Project
+Textile businesses commonly manage disconnected records across spreadsheets, vouchers, ledgers, store registers, and production sheets. This ERP aims to provide one clear system of record with:
+
+- Traceable purchases, stock movements, sales, vouchers, and journals
+- Role-aware dashboards and module-specific working screens
+- Central and contextual reporting
+- Pakistan-friendly currency and timezone defaults
+- Configurable companies, warehouses, units, costing, and enabled modules
+- A foundation for Supabase authentication, authorization, and PostgreSQL row-level security
+
+This README is the starting point for developers, reviewers, partners, and potential contributors. It explains what the application contains, how to run it locally, and which parts are demonstration functionality versus production-ready infrastructure.
+
+## Project Status
+
+This repository contains a working Next.js application shell and a local demonstration mode. Many modules are implemented as interactive screens backed by an in-memory demo store.
+
+Use the demo mode to learn the interface and workflow. Apply the Supabase migrations only in a development database, validate the authentication and row-level security policies, and have accounting or tax rules reviewed before using the system for real financial records.
+
+## Main Modules
+
+| Area | Available workspace |
+|------|---------------------|
+| Dashboard | Business overview and module navigation |
+| Company | Company profile and settings |
+| Users | User and role administration |
+| Finance | Accounts, journals, vouchers, and statements |
+| Inventory | Items, warehouses, and stock |
+| Procurement | Suppliers, purchase orders, and goods receipts |
+| Sales | Customers, sales orders, and invoices |
+| Production | Bills of materials and production orders |
+| Quality | Incoming, in-process, and final inspections |
+| Reporting | Central report catalogue |
+| Audit | Sensitive-operation history |
+
+## Learn the Codebase
 
 If you are new to the codebase, this is a useful order:
 
@@ -17,7 +50,7 @@ If you are new to the codebase, this is a useful order:
 5. Read the relevant SQL files in `supabase/migrations/` to understand the database schema and access policies.
 6. Run the tests under `src/features/`, `src/lib/`, and `tests/` before changing behavior.
 
-## Technology and Structure
+## Technology Stack
 
 - Next.js App Router, React, and TypeScript
 - Tailwind CSS, with shared UI and layout components in `src/components/`
@@ -25,7 +58,7 @@ If you are new to the codebase, this is a useful order:
 - SQL schema migrations in `supabase/migrations/`
 - Vitest for unit tests and Playwright for end-to-end tests
 
-Important directories:
+### Important directories
 
 | Path | What it contains |
 |------|------------------|

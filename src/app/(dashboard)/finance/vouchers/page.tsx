@@ -1,4 +1,5 @@
 import { createVoucherAction } from "@/features/demo/actions";
+import { ActionForm } from "@/components/shared/action-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -20,7 +21,7 @@ export default async function VouchersPage() {
         <Card>
           <CardHeader><CardTitle>New voucher</CardTitle></CardHeader>
           <CardContent>
-            <form action={createVoucherAction} className="space-y-3">
+            <ActionForm action={createVoucherAction} className="space-y-3">
               <div className="space-y-1">
                 <Label>Type</Label>
                 <select name="voucherType" className="h-10 w-full rounded-md border border-[var(--input)] bg-[var(--card)] px-3 text-sm">
@@ -51,7 +52,7 @@ export default async function VouchersPage() {
                 <Input name="memo" />
               </div>
               <Button type="submit" className="w-full">Post voucher</Button>
-            </form>
+            </ActionForm>
           </CardContent>
         </Card>
         <Card>

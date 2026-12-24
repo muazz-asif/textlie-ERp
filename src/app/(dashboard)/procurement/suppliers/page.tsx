@@ -1,4 +1,5 @@
 import { createMasterRecordAction } from "@/features/demo/actions";
+import { ActionForm } from "@/components/shared/action-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,13 +16,13 @@ export default async function SuppliersPage() {
         <Card>
           <CardHeader><CardTitle>Add supplier</CardTitle></CardHeader>
           <CardContent>
-            <form action={createMasterRecordAction.bind(null, "supplier")} className="space-y-3">
+            <ActionForm action={createMasterRecordAction.bind(null, "supplier")} className="space-y-3">
               <div className="space-y-1"><Label>Code</Label><Input name="code" required /></div>
               <div className="space-y-1"><Label>Name</Label><Input name="name" required /></div>
               <div className="space-y-1"><Label>Phone</Label><Input name="phone" /></div>
               <div className="space-y-1"><Label>Email</Label><Input name="email" type="email" /></div>
               <Button type="submit" className="w-full">Save</Button>
-            </form>
+            </ActionForm>
           </CardContent>
         </Card>
         <Card>

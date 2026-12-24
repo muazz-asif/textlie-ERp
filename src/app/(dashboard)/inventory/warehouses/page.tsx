@@ -1,4 +1,5 @@
 import { createMasterRecordAction } from "@/features/demo/actions";
+import { ActionForm } from "@/components/shared/action-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,18 +16,18 @@ export default async function WarehousesPage() {
         <Card>
           <CardHeader><CardTitle>Add warehouse</CardTitle></CardHeader>
           <CardContent>
-            <form action={createMasterRecordAction.bind(null, "warehouse")} className="space-y-3">
+            <ActionForm action={createMasterRecordAction.bind(null, "warehouse")} className="space-y-3">
               <div className="space-y-1"><Label>Code</Label><Input name="code" required /></div>
               <div className="space-y-1"><Label>Name</Label><Input name="name" required /></div>
               <div className="space-y-1"><Label>Address</Label><Input name="address" /></div>
               <Button type="submit" className="w-full">Save</Button>
-            </form>
-            <form action={createMasterRecordAction.bind(null, "unit")} className="mt-6 space-y-3 border-t border-[var(--border)] pt-4">
+            </ActionForm>
+            <ActionForm action={createMasterRecordAction.bind(null, "unit")} className="mt-6 space-y-3 border-t border-[var(--border)] pt-4">
               <p className="text-sm font-medium">Add unit of measure</p>
               <div className="space-y-1"><Label>Code</Label><Input name="code" placeholder="KG" required /></div>
               <div className="space-y-1"><Label>Name</Label><Input name="name" placeholder="Kilogram" required /></div>
               <Button type="submit" variant="outline" className="w-full">Save unit</Button>
-            </form>
+            </ActionForm>
           </CardContent>
         </Card>
         <div className="space-y-6">

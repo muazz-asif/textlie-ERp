@@ -1,4 +1,5 @@
 import { onboardCompanyAction } from "@/features/auth/actions";
+import { ActionForm } from "@/components/shared/action-form";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -15,7 +16,7 @@ export default function OnboardingPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form action={onboardCompanyAction} className="grid gap-4 sm:grid-cols-2">
+          <ActionForm action={onboardCompanyAction} className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="legalName">Legal name</Label>
               <Input id="legalName" name="legalName" required />
@@ -53,7 +54,7 @@ export default function OnboardingPage() {
                 Create company
               </Button>
             </div>
-          </form>
+          </ActionForm>
         </CardContent>
       </Card>
     </main>

@@ -1,4 +1,5 @@
 import { createPurchaseOrderAction, receiveAgainstPOAction } from "@/features/demo/actions";
+import { ActionForm } from "@/components/shared/action-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -18,7 +19,7 @@ export default async function PurchaseOrdersPage() {
         <Card>
           <CardHeader><CardTitle>Create PO</CardTitle></CardHeader>
           <CardContent>
-            <form action={createPurchaseOrderAction} className="space-y-3">
+            <ActionForm action={createPurchaseOrderAction} className="space-y-3">
               <div className="space-y-1">
                 <Label>Supplier</Label>
                 <select name="supplierId" className="h-10 w-full rounded-md border border-[var(--input)] bg-[var(--card)] px-3 text-sm" required>
@@ -35,7 +36,7 @@ export default async function PurchaseOrdersPage() {
               <div className="space-y-1"><Label>Qty</Label><Input name="quantity" type="number" step="0.001" defaultValue={100} required /></div>
               <div className="space-y-1"><Label>Unit price</Label><Input name="unitPrice" type="number" step="0.01" defaultValue={850} required /></div>
               <Button type="submit" className="w-full">Create & approve</Button>
-            </form>
+            </ActionForm>
           </CardContent>
         </Card>
         <Card>
@@ -60,9 +61,9 @@ export default async function PurchaseOrdersPage() {
                   </p>
                   <p className="mt-1 text-sm font-medium">{formatMoney(po.totalAmount)}</p>
                   {po.status !== "received" && po.status !== "cancelled" ? (
-                    <form action={receiveAgainstPOAction.bind(null, po.id)} className="mt-3">
+                    <ActionForm action={receiveAgainstPOAction.bind(null, po.id)} className="mt-3">
                       <Button type="submit" size="sm">Receive into stock</Button>
-                    </form>
+                    </ActionForm>
                   ) : null}
                 </div>
               );

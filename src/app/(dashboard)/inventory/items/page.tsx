@@ -1,4 +1,5 @@
 import { createMasterRecordAction } from "@/features/demo/actions";
+import { ActionForm } from "@/components/shared/action-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,7 +17,7 @@ export default async function ItemsPage() {
         <Card>
           <CardHeader><CardTitle>Add item</CardTitle></CardHeader>
           <CardContent>
-            <form action={createMasterRecordAction.bind(null, "item")} className="space-y-3">
+            <ActionForm action={createMasterRecordAction.bind(null, "item")} className="space-y-3">
               <div className="space-y-1"><Label>SKU</Label><Input name="code" required /></div>
               <div className="space-y-1"><Label>Name</Label><Input name="name" required /></div>
               <div className="space-y-1">
@@ -38,7 +39,7 @@ export default async function ItemsPage() {
               <div className="space-y-1"><Label>Sales price</Label><Input name="salesPrice" type="number" step="0.01" defaultValue={0} /></div>
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="trackBatch" /> Track batch/lot</label>
               <Button type="submit" className="w-full">Save item</Button>
-            </form>
+            </ActionForm>
           </CardContent>
         </Card>
         <Card>

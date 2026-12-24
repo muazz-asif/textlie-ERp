@@ -3,6 +3,7 @@ import {
   postJournalAction,
   reverseJournalAction,
 } from "@/features/demo/actions";
+import { ActionForm } from "@/components/shared/action-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -29,7 +30,7 @@ export default async function JournalsPage() {
             <CardTitle>New journal (2 lines)</CardTitle>
           </CardHeader>
           <CardContent>
-            <form action={createJournalAction} className="space-y-3">
+            <ActionForm action={createJournalAction} className="space-y-3">
               <div className="space-y-1">
                 <Label htmlFor="entryDate">Date</Label>
                 <Input id="entryDate" name="entryDate" type="date" defaultValue={today} required />
@@ -53,7 +54,7 @@ export default async function JournalsPage() {
                 </div>
               ))}
               <Button type="submit" className="w-full">Create draft</Button>
-            </form>
+            </ActionForm>
           </CardContent>
         </Card>
 
@@ -79,14 +80,14 @@ export default async function JournalsPage() {
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {j.status === "draft" || j.status === "approved" ? (
-                      <form action={postJournalAction.bind(null, j.id)}>
+                      <ActionForm action={postJournalAction.bind(null, j.id)}>
                         <Button type="submit" size="sm">Post</Button>
-                      </form>
+                      </ActionForm>
                     ) : null}
                     {j.status === "posted" ? (
-                      <form action={reverseJournalAction.bind(null, j.id)}>
+                      <ActionForm action={reverseJournalAction.bind(null, j.id)}>
                         <Button type="submit" size="sm" variant="outline">Reverse</Button>
-                      </form>
+                      </ActionForm>
                     ) : null}
                   </div>
                 </div>

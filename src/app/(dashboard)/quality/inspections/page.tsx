@@ -1,4 +1,5 @@
 import { createQualityInspectionAction } from "@/features/demo/actions";
+import { ActionForm } from "@/components/shared/action-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,7 @@ export default async function QualityPage() {
         <Card>
           <CardHeader><CardTitle>Record inspection</CardTitle></CardHeader>
           <CardContent>
-            <form action={createQualityInspectionAction} className="space-y-3">
+            <ActionForm action={createQualityInspectionAction} className="space-y-3">
               <div className="space-y-1">
                 <Label>Type</Label>
                 <select name="inspectionType" className="h-10 w-full rounded-md border border-[var(--input)] bg-[var(--card)] px-3 text-sm">
@@ -41,7 +42,7 @@ export default async function QualityPage() {
               </div>
               <div className="space-y-1"><Label>Notes</Label><Input name="defectNotes" /></div>
               <Button type="submit" className="w-full">Save</Button>
-            </form>
+            </ActionForm>
           </CardContent>
         </Card>
         <Card>

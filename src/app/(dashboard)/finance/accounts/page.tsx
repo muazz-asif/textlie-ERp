@@ -1,4 +1,5 @@
 import { createMasterRecordAction } from "@/features/demo/actions";
+import { ActionForm } from "@/components/shared/action-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,7 @@ export default async function AccountsPage() {
             <CardTitle>Add account</CardTitle>
           </CardHeader>
           <CardContent>
-            <form action={createMasterRecordAction.bind(null, "account")} className="space-y-3">
+            <ActionForm action={createMasterRecordAction.bind(null, "account")} className="space-y-3">
               <div className="space-y-1">
                 <Label htmlFor="code">Code</Label>
                 <Input id="code" name="code" required />
@@ -46,7 +47,7 @@ export default async function AccountsPage() {
                 <input type="checkbox" name="isCashBank" /> Cash / bank account
               </label>
               <Button type="submit" className="w-full">Save account</Button>
-            </form>
+            </ActionForm>
           </CardContent>
         </Card>
         <Card>

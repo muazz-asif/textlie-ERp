@@ -1,4 +1,5 @@
 import { createSalesOrderAction, dispatchAndInvoiceAction } from "@/features/demo/actions";
+import { ActionForm } from "@/components/shared/action-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -18,7 +19,7 @@ export default async function SalesOrdersPage() {
         <Card>
           <CardHeader><CardTitle>Create order</CardTitle></CardHeader>
           <CardContent>
-            <form action={createSalesOrderAction} className="space-y-3">
+            <ActionForm action={createSalesOrderAction} className="space-y-3">
               <div className="space-y-1">
                 <Label>Customer</Label>
                 <select name="customerId" className="h-10 w-full rounded-md border border-[var(--input)] bg-[var(--card)] px-3 text-sm" required>
@@ -35,7 +36,7 @@ export default async function SalesOrdersPage() {
               <div className="space-y-1"><Label>Qty</Label><Input name="quantity" type="number" step="0.001" defaultValue={50} required /></div>
               <div className="space-y-1"><Label>Unit price</Label><Input name="unitPrice" type="number" step="0.01" defaultValue={180} required /></div>
               <Button type="submit" className="w-full">Create order</Button>
-            </form>
+            </ActionForm>
           </CardContent>
         </Card>
         <Card>
@@ -59,9 +60,9 @@ export default async function SalesOrdersPage() {
                     }).join(", ")} · {formatMoney(so.totalAmount)}
                   </p>
                   {so.status !== "invoiced" && so.status !== "cancelled" ? (
-                    <form action={dispatchAndInvoiceAction.bind(null, so.id)} className="mt-3">
+                    <ActionForm action={dispatchAndInvoiceAction.bind(null, so.id)} className="mt-3">
                       <Button type="submit" size="sm">Dispatch & invoice</Button>
-                    </form>
+                    </ActionForm>
                   ) : null}
                 </div>
               );

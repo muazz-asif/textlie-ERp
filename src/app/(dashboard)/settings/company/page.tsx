@@ -1,4 +1,5 @@
 import { updateCompanySettingsAction } from "@/features/demo/actions";
+import { ActionForm } from "@/components/shared/action-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,7 +16,7 @@ export default async function CompanySettingsPage() {
       <Card className="max-w-3xl">
         <CardHeader><CardTitle>Profile</CardTitle></CardHeader>
         <CardContent>
-          <form action={updateCompanySettingsAction} className="grid gap-4 sm:grid-cols-2">
+          <ActionForm action={updateCompanySettingsAction} className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1 sm:col-span-2"><Label>Legal name</Label><Input name="legalName" defaultValue={c.legalName} /></div>
             <div className="space-y-1 sm:col-span-2"><Label>Display name</Label><Input name="displayName" defaultValue={c.displayName} /></div>
             <div className="space-y-1"><Label>Phone</Label><Input name="phone" defaultValue={c.phone || ""} /></div>
@@ -47,7 +48,7 @@ export default async function CompanySettingsPage() {
             <div className="sm:col-span-2">
               <Button type="submit">Save settings</Button>
             </div>
-          </form>
+          </ActionForm>
         </CardContent>
       </Card>
     </div>

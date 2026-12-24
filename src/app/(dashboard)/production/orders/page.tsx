@@ -1,4 +1,5 @@
 import { completeProductionAction, createProductionOrderAction } from "@/features/demo/actions";
+import { ActionForm } from "@/components/shared/action-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,7 @@ export default async function ProductionOrdersPage() {
         <Card>
           <CardHeader><CardTitle>Release order</CardTitle></CardHeader>
           <CardContent>
-            <form action={createProductionOrderAction} className="space-y-3">
+            <ActionForm action={createProductionOrderAction} className="space-y-3">
               <div className="space-y-1">
                 <Label>BOM</Label>
                 <select name="bomId" className="h-10 w-full rounded-md border border-[var(--input)] bg-[var(--card)] px-3 text-sm" required>
@@ -26,7 +27,7 @@ export default async function ProductionOrdersPage() {
               </div>
               <div className="space-y-1"><Label>Planned qty</Label><Input name="plannedQty" type="number" step="0.001" defaultValue={100} required /></div>
               <Button type="submit" className="w-full">Release</Button>
-            </form>
+            </ActionForm>
           </CardContent>
         </Card>
         <Card>
@@ -46,9 +47,9 @@ export default async function ProductionOrdersPage() {
                     <StatusBadge status={order.status} />
                   </div>
                   {order.status !== "completed" && order.status !== "cancelled" ? (
-                    <form action={completeProductionAction.bind(null, order.id)} className="mt-3">
+                    <ActionForm action={completeProductionAction.bind(null, order.id)} className="mt-3">
                       <Button type="submit" size="sm">Complete (consume + output)</Button>
-                    </form>
+                    </ActionForm>
                   ) : (
                     <p className="mt-2 text-sm text-[var(--muted-foreground)]">
                       Completed {formatQty(order.completedQty)}

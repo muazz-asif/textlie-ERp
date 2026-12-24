@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { signUpAction } from "@/features/auth/actions";
+import { ActionForm } from "@/components/shared/action-form";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -14,7 +15,7 @@ export default function SignupPage() {
           <CardDescription>Start company onboarding after registration.</CardDescription>
         </CardHeader>
         <CardContent>
-          <form action={signUpAction} className="space-y-4">
+          <ActionForm action={signUpAction} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="fullName">Full name</Label>
               <Input id="fullName" name="fullName" required />
@@ -30,7 +31,7 @@ export default function SignupPage() {
             <Button type="submit" className="w-full">
               Create account
             </Button>
-          </form>
+          </ActionForm>
           <p className="mt-4 text-center text-sm text-[var(--muted-foreground)]">
             Already registered?{" "}
             <Link href="/login" className="text-[var(--secondary)] underline-offset-4 hover:underline">
